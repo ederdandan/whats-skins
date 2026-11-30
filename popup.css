@@ -1,0 +1,330 @@
+:root {
+  --wa-bg: #282a36;
+  --wa-bg2: #21222c;
+  --wa-bg3: #44475a;
+  --wa-fg: #f8f8f2;
+  --wa-muted: #6272a4;
+  --wa-accent: #bd93f9;
+  --wa-on: #21222c;
+  --wa-k: #ff79c6;
+  --wa-s: #50fa7b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  width: 368px;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--wa-bg);
+  color: var(--wa-fg);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--wa-bg2);
+  border-bottom: 1px solid color-mix(in srgb, var(--wa-muted) 25%, transparent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.brand h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.status {
+  margin: 2px 0 0;
+  font-size: 11px;
+  color: var(--wa-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--wa-muted) 28%, transparent);
+  background: var(--wa-bg3);
+  color: var(--wa-fg);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.icon-btn:hover {
+  border-color: var(--wa-accent);
+}
+
+/* Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 38px;
+  height: 22px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  background: var(--wa-bg3);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--wa-muted) 35%, transparent);
+  transition: background 0.18s;
+}
+
+.slider::before {
+  content: "";
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: var(--wa-fg);
+  transition: transform 0.18s, background 0.18s;
+}
+
+.switch input:checked + .slider {
+  background: var(--wa-accent);
+  border-color: var(--wa-accent);
+}
+
+.switch input:checked + .slider::before {
+  transform: translateX(16px);
+  background: var(--wa-on);
+}
+
+.content {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: opacity 0.15s;
+}
+
+.content.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--wa-muted);
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--wa-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Layout cards */
+.layout-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.layout-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 4px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--wa-muted) 25%, transparent);
+  background: var(--wa-bg2);
+  color: var(--wa-fg);
+  cursor: pointer;
+  font: inherit;
+  transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+
+.layout-card:hover {
+  border-color: color-mix(in srgb, var(--wa-accent) 65%, transparent);
+}
+
+.layout-card.active {
+  border-color: var(--wa-accent);
+  background: color-mix(in srgb, var(--wa-accent) 16%, var(--wa-bg2));
+}
+
+.layout-card span {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.layout-thumb {
+  width: 44px;
+  height: 28px;
+  border-radius: 4px;
+  background: var(--wa-bg);
+  border: 1px solid color-mix(in srgb, var(--wa-muted) 35%, transparent);
+  display: flex;
+  overflow: hidden;
+  padding: 2px;
+  gap: 2px;
+}
+
+.layout-thumb i {
+  display: block;
+  border-radius: 2px;
+  background: var(--wa-bg3);
+}
+
+/* Palette grid */
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.palette-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--wa-muted) 25%, transparent);
+  background: var(--wa-bg2);
+  color: var(--wa-fg);
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.palette-card:hover {
+  border-color: color-mix(in srgb, var(--wa-accent) 65%, transparent);
+}
+
+.palette-card.active {
+  border-color: var(--wa-accent);
+  background: color-mix(in srgb, var(--wa-accent) 16%, var(--wa-bg2));
+}
+
+.palette-name {
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Pills */
+.pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill,
+.pill-select {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--wa-muted) 30%, transparent);
+  background: var(--wa-bg2);
+  color: var(--wa-fg);
+  font: 600 11.5px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+
+.pill:hover,
+.pill-select:hover {
+  border-color: var(--wa-accent);
+}
+
+.pill.active {
+  background: var(--wa-accent);
+  color: var(--wa-on);
+  border-color: var(--wa-accent);
+}
+
+.footer {
+  padding: 10px 14px;
+  background: var(--wa-bg2);
+  border-top: 1px solid color-mix(in srgb, var(--wa-muted) 25%, transparent);
+}
+
+.footer-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--wa-muted) 25%, transparent);
+  background: var(--wa-bg3);
+  color: var(--wa-fg);
+  font: 600 12px/1.2 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  cursor: pointer;
+  transition: border-color 0.15s;
+}
+
+.footer-btn:hover {
+  border-color: var(--wa-accent);
+}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WA Skins — Configurações</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-brand">
+        <img src="icons/icon128.png" alt="" class="hero-icon">
+        <div>
+          <h1>WA Skins</h1>
+          <p>Layouts e paletas visuais para o WhatsApp Web — 100% CSS local, sem leitura de mensagens.</p>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <label class="toggle-chip">
+          <input id="enabledToggle" type="checkbox">
+          <span>Extensão ativa</span>
+        </label>
+        <button id="exportBtn" class="btn" type="button">Exportar</button>
+        <button id="importBtn" class="btn" type="button">Importar</button>
+        <input id="importFile" type="file" accept="application/json" hidden>
+        <button id="resetBtn" class="btn btn-danger" type="button">Restaurar padrões</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <div class="controls-col">
+        <!-- Layout -->
+        <section class="card">
+          <h2>Layout</h2>
+          <p class="desc">Altera apenas o posicionamento visual dos painéis do WhatsApp Web.</p>
+          <div id="layoutList" class="layout-list"></div>
+        </section>
+
+        <!-- Paleta -->
+        <section class="card">
+          <h2>Paleta de cores</h2>
+          <p class="desc">Escolha uma paleta pronta ou personalize todas as cores.</p>
+          <div id="paletteList" class="palette-list"></div>
+
+          <div class="accent-row">
+            <div>
+              <strong>Cor de destaque própria</strong>
+              <span id="accentHint" class="muted">Usando cor da paleta</span>
+            </div>
+            <div class="accent-inputs">
+              <input id="accentPicker" type="color" aria-label="Escolher cor de destaque">
+              <input id="accentHex" type="text" maxlength="7" placeholder="#bd93f9" aria-label="Hex da cor de destaque">
+              <button id="accentClear" class="btn btn-sm" type="button">Usar da paleta</button>
+            </div>
+          </div>
+
+          <div id="customEditor" class="custom-editor" hidden>
+            <h3>Editor da paleta personalizada</h3>
+            <div id="customFields" class="custom-grid"></div>
+          </div>
+        </section>
+
+        <!-- Tipografia e fundo -->
+        <section class="card">
+          <h2>Tipografia e aparência</h2>
+          <div class="form-grid">
+            <label class="field">
+              <span>Fonte</span>
+              <select id="fontSelect">
+                <option value="auto">Automática (padrão do layout)</option>
+                <option value="sans">Sans-serif</option>
+                <option value="mono">Monospace (código)</option>
+                <option value="serif">Serif</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Papel de parede do chat</span>
+              <select id="wallpaperSelect">
+                <option value="clean">Limpo (cor sólida da paleta)</option>
+                <option value="dots">Pontilhado sutil</option>
+                <option value="original">Original do WhatsApp</option>
+              </select>
+            </label>
+
+            <label class="field field-full">
+              <span>Tamanho do texto das mensagens: <strong id="fontScaleVal">100%</strong></span>
+              <input id="fontScaleRange" type="range" min="80" max="140" step="5">
+            </label>
+          </div>
+
+          <div class="checks">
+            <label class="check">
+              <input id="compactCheck" type="checkbox">
+              <span>Modo compacto (listas e balões mais enxutos)</span>
+            </label>
+            <label class="check">
+              <input id="hidePhotosCheck" type="checkbox">
+              <span>Ocultar fotos de perfil</span>
+            </label>
+            <label class="check">
+              <input id="crtCheck" type="checkbox">
+              <span>Scanlines CRT (ativo nas paletas Fósforo verde e Âmbar CRT)</span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Privacidade -->
+        <section class="card">
+          <h2>Privacidade</h2>
+          <p class="desc">Aplica desfoque visual local. Passe o mouse sobre o item para revelar temporariamente.</p>
+          <div class="checks">
+            <label class="check">
+              <input id="privMsg" type="checkbox">
+              <span>Borrar mensagens da conversa</span>
+            </label>
+            <label class="check">
+              <input id="privList" type="checkbox">
+              <span>Borrar nomes e prévias da lista lateral</span>
+            </label>
+            <label class="check">
+              <input id="privPhotos" type="checkbox">
+              <span>Borrar fotos de perfil</span>
+            </label>
+            <label class="check">
+              <input id="privOnBlur" type="checkbox">
+              <span>Borrar tudo automaticamente quando a janela perder o foco</span>
+            </label>
+          </div>
+
+          <label class="field field-full" style="margin-top: 12px;">
+            <span>Intensidade do desfoque: <strong id="blurVal">6px</strong></span>
+            <input id="blurRange" type="range" min="2" max="20" step="1">
+          </label>
+        </section>
+
+        <!-- Diagnóstico -->
+        <section class="card">
+          <h2>Diagnóstico</h2>
+          <label class="check">
+            <input id="debugCheck" type="checkbox">
+            <span>Modo debug (mostra colunas marcadas no WhatsApp Web e registra variáveis CSS nativas no console)</span>
+          </label>
+        </section>
+      </div>
+
+      <!-- Prévia ao vivo -->
+      <aside class="preview-col">
+        <div class="preview-sticky">
+          <div class="preview-head">
+            <span>Pré-visualização</span>
+            <span id="previewBadge" class="badge"></span>
+          </div>
+          <div id="previewStage" class="preview-stage">
+            <div class="pv-shell">
+              <div class="pv-nav">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="pv-side">
+                <div class="pv-chat active">
+                  <div class="pv-avatar"></div>
+                  <div class="pv-meta">
+                    <div class="pv-name">Ana Clara</div>
+                    <div class="pv-sub">Fechado às 18h!</div>
+                  </div>
+                </div>
+                <div class="pv-chat">
+                  <div class="pv-avatar"></div>
+                  <div class="pv-meta">
+                    <div class="pv-name">Equipe Dev</div>
+                    <div class="pv-sub">Deploy concluído</div>
+                  </div>
+                </div>
+                <div class="pv-chat">
+                  <div class="pv-avatar"></div>
+                  <div class="pv-meta">
+                    <div class="pv-name">Lucas</div>
+                    <div class="pv-sub">Beleza 👍</div>
+                  </div>
+                </div>
+              </div>
+              <div class="pv-main">
+                <div class="pv-header">
+                  <div class="pv-avatar sm"></div>
+                  <span>Ana Clara</span>
+                </div>
+                <div class="pv-feed">
+                  <div class="pv-notice">Criptografia de ponta a ponta</div>
+                  <div class="pv-bubble in">
+                    <div class="pv-author">Ana Clara</div>
+                    <div class="pv-text">Olha como ficou esse tema novo!</div>
+                    <div class="pv-time">17:42</div>
+                  </div>
+                  <div class="pv-bubble out">
+                    <div class="pv-text">Ficou muito limpo, curti bastante ✨</div>
+                    <div class="pv-time">17:43</div>
+                  </div>
+                </div>
+                <div class="pv-compose">Digite uma mensagem...</div>
+              </div>
+            </div>
+          </div>
+          <p id="toast" class="toast" aria-live="polite"></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

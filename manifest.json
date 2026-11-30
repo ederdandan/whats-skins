@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "WA Skins",
+  "version": "1.0.0",
+  "description": "Layouts e paletas visuais para o WhatsApp Web. Apenas CSS e atributos de tema: não lê, não envia e não intercepta nada.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://web.whatsapp.com/*"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "WA Skins",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["shared.js", "content.js"],
+      "css": ["themes.css"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ]
+}

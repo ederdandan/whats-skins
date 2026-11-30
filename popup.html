@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WA Skins</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="" class="brand-icon">
+      <div>
+        <h1>WA Skins</h1>
+        <p id="statusText" class="status">Ativo</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="openOptionsTop" class="icon-btn" type="button" title="Configurações avançadas" aria-label="Configurações avançadas">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+      <label class="switch" title="Ativar ou desativar extensão">
+        <input id="enabledToggle" type="checkbox">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </header>
+
+  <main id="controls" class="content">
+    <section class="section">
+      <div class="section-head">
+        <h2>Layout</h2>
+        <span id="layoutSub" class="hint"></span>
+      </div>
+      <div id="layoutGrid" class="layout-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Paleta</h2>
+        <span id="paletteLabel" class="hint"></span>
+      </div>
+      <div id="paletteGrid" class="palette-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Visual</h2>
+      </div>
+      <div class="pill-row">
+        <button id="compactBtn" class="pill" type="button">Compacto</button>
+        <button id="hidePhotosBtn" class="pill" type="button">Sem fotos</button>
+        <button id="crtBtn" class="pill" type="button" hidden>Scanlines CRT</button>
+        <select id="wallpaperSelect" class="pill-select" aria-label="Papel de parede">
+          <option value="clean">Fundo limpo</option>
+          <option value="dots">Fundo pontilhado</option>
+          <option value="original">Fundo original</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2>Privacidade</h2>
+        <span class="hint">Desfocar</span>
+      </div>
+      <div class="pill-row">
+        <button data-priv="messages" class="pill" type="button">Mensagens</button>
+        <button data-priv="chatlist" class="pill" type="button">Lista</button>
+        <button data-priv="photos" class="pill" type="button">Fotos</button>
+        <button data-priv="onBlur" class="pill" type="button">Ao sair</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <button id="openOptionsFooter" class="footer-btn" type="button">
+      Mais opções, fontes e paleta personalizada
+      <span aria-hidden="true">→</span>
+    </button>
+  </footer>
+
+  <script src="shared.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

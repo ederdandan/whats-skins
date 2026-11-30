@@ -1,0 +1,643 @@
+/**
+ * themes.css — injetado em https://web.whatsapp.com/* (document_start).
+ *
+ * Como as cores chegam aqui:
+ *  - content.js grava INLINE no <html>:
+ *      --wa-*      paleta da extensão (bg, bg2, bg3, fg, muted, accent, on, k, s, n, f, y)
+ *      --wa-*-rgb  as mesmas cores em "r, g, b"
+ *      --WDS-*     tokens do design system do WhatsApp (cor de painéis, balões, textos…)
+ *    Estilo inline vence a classe gerada que o WhatsApp usa no <html>, então as
+ *    cores nativas mudam sem depender de classes ofuscadas.
+ *  - Este arquivo cuida do resto: layouts, extras e acabamento.
+ *
+ * Marcas estruturais (colocadas pelo content.js, só atributos):
+ *  [data-wa-shell]            contêiner flex principal
+ *  [data-wa-col=nav|side|main|drawer]
+ *  #main [role=row][data-wa-dir=in|out|sys]   linhas de mensagem
+ *
+ * Seletores nativos usados (conferidos no WhatsApp Web, nov/2026):
+ *  #side, #pane-side, #main, [data-testid=cell-frame-container],
+ *  [data-testid^=list-item-], [aria-selected], [data-testid=msg-container],
+ *  [data-pre-plain-text], .selectable-text, [data-icon^=tail-],
+ *  #main > header, #main > footer .copyable-area,
+ *  #main > [data-testid^=conversation-background], [data-testid=icon-unread-count]
+ */
+
+/* ==========================================================================
+ * 1. Tokens derivados + variáveis legadas do WhatsApp
+ * ========================================================================== */
+
+html[data-wa-skin="on"][data-wa-tone="dark"] { color-scheme: dark; }
+html[data-wa-skin="on"][data-wa-tone="light"] { color-scheme: light; }
+
+html[data-wa-skin="on"] {
+  --wa-line: color-mix(in srgb, var(--wa-fg) 12%, var(--wa-bg));
+  --wa-line-soft: color-mix(in srgb, var(--wa-fg) 6%, var(--wa-bg));
+  --wa-out-soft: color-mix(in srgb, var(--wa-accent) 26%, var(--wa-bg2));
+  --wa-mono: "JetBrains Mono", "Cascadia Code", "Fira Code", ui-monospace, Consolas, monospace;
+  --wa-emoji: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji";
+}
+
+/* Variáveis antigas (não-WDS) que ainda existem em partes do app. */
+html[data-wa-skin="on"],
+html[data-wa-skin="on"] body,
+html[data-wa-skin="on"] #app {
+  --app-background: var(--wa-bg2) !important;
+  --background-default: var(--wa-bg) !important;
+  --background-default-active: var(--wa-bg3) !important;
+  --background-default-hover: color-mix(in srgb, var(--wa-bg3) 70%, var(--wa-bg)) !important;
+  --background-lighter: var(--wa-bg3) !important;
+  --panel-background: var(--wa-bg2) !important;
+  --panel-background-colored: var(--wa-bg2) !important;
+  --panel-background-deep: var(--wa-bg2) !important;
+  --panel-header-background: var(--wa-bg2) !important;
+  --conversation-panel-background: var(--wa-bg) !important;
+  --drawer-background: var(--wa-bg2) !important;
+  --dropdown-background: var(--wa-bg3) !important;
+  --dropdown-background-hover: color-mix(in srgb, var(--wa-accent) 18%, var(--wa-bg3)) !important;
+  --modal-background: var(--wa-bg2) !important;
+  --search-container-background: var(--wa-bg2) !important;
+  --picker-background: var(--wa-bg3) !important;
+  --system-message-background: var(--wa-bg2) !important;
+  --primary: var(--wa-fg) !important;
+  --primary-strong: var(--wa-fg) !important;
+  --secondary: var(--wa-muted) !important;
+  --bubble-meta-icon: var(--wa-muted) !important;
+  --border-bubble: var(--wa-line-soft) !important;
+  --border-panel: var(--wa-line) !important;
+  --button-primary-background: var(--wa-accent) !important;
+  --link: var(--wa-f) !important;
+}
+
+/* ==========================================================================
+ * 2. Acabamento estrutural (vale para todos os layouts)
+ * ========================================================================== */
+
+html[data-wa-skin="on"] body,
+html[data-wa-skin="on"] #app {
+  background-color: var(--wa-bg2) !important;
+  color: var(--wa-fg);
+}
+
+html[data-wa-skin="on"] ::selection {
+  background: var(--wa-accent);
+  color: var(--wa-on);
+}
+
+html[data-wa-skin="on"] [data-wa-col="nav"] {
+  background-color: var(--WDS-components-surface-nav-bar) !important;
+  border-right: 1px solid var(--wa-line-soft);
+}
+
+html[data-wa-skin="on"] [data-wa-col="side"] {
+  background-color: var(--wa-bg2) !important;
+  border-right: 1px solid var(--wa-line-soft);
+}
+
+html[data-wa-skin="on"] [data-wa-col="main"] {
+  background-color: var(--wa-bg) !important;
+}
+
+html[data-wa-skin="on"] #main > header {
+  border-bottom: 1px solid var(--wa-line-soft) !important;
+}
+
+/* Contador de não lidas */
+html[data-wa-skin="on"] [data-testid="icon-unread-count"] {
+  background-color: var(--wa-accent) !important;
+  color: var(--wa-on) !important;
+}
+
+/* Links dentro das mensagens */
+html[data-wa-skin="on"] #main [data-testid="msg-container"] a {
+  color: var(--wa-f) !important;
+}
+
+/* Cursor da caixa de texto */
+html[data-wa-skin="on"] [contenteditable="true"] {
+  caret-color: var(--wa-accent);
+}
+
+/* Barras de rolagem finas */
+html[data-wa-skin="on"] ::-webkit-scrollbar { width: 6px !important; height: 6px !important; }
+html[data-wa-skin="on"] ::-webkit-scrollbar-track { background: transparent !important; }
+html[data-wa-skin="on"] ::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--wa-muted) 40%, transparent) !important;
+  border-radius: 999px;
+}
+html[data-wa-skin="on"] ::-webkit-scrollbar-thumb:hover { background: var(--wa-accent) !important; }
+
+/* ==========================================================================
+ * 3. Papel de parede do chat (original | clean | dots)
+ *    O desenho nativo é um mask-image (SVG) sobre background-color em
+ *    #main > [data-testid^=conversation-background].
+ * ========================================================================== */
+
+html[data-wa-skin="on"][data-wa-wallpaper="clean"] #main > [data-testid^="conversation-background"] {
+  visibility: hidden !important;
+}
+
+html[data-wa-skin="on"][data-wa-wallpaper="dots"] #main > [data-testid^="conversation-background"] {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+  background-color: transparent !important;
+  background-image: radial-gradient(rgba(var(--wa-fg-rgb), 0.12) 1px, transparent 1.4px) !important;
+  background-size: 18px 18px !important;
+  background-repeat: repeat !important;
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+ * 4. Tipografia
+ * ========================================================================== */
+
+html[data-wa-skin="on"][data-wa-font="sans"] #app :is(div, span, p, input, button, [contenteditable]) {
+  font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif, var(--wa-emoji) !important;
+}
+
+html[data-wa-skin="on"][data-wa-font="mono"] #app :is(div, span, p, input, button, [contenteditable]),
+html[data-wa-skin="on"][data-wa-font="auto"][data-wa-layout="ide"] #app :is(div, span, p, input, button, [contenteditable]) {
+  font-family: var(--wa-mono), var(--wa-emoji) !important;
+}
+
+html[data-wa-skin="on"][data-wa-font="serif"] #app :is(div, span, p, input, button, [contenteditable]) {
+  font-family: Georgia, Cambria, "Times New Roman", serif, var(--wa-emoji) !important;
+}
+
+html[data-wa-skin="on"][data-wa-font="auto"][data-wa-layout="retro"] #app :is(div, span, p, input, button, [contenteditable]) {
+  font-family: Tahoma, Verdana, "Segoe UI", sans-serif, var(--wa-emoji) !important;
+}
+
+/* Tamanho do texto das mensagens (slider nas configurações) */
+html[data-wa-skin="on"] #main [data-pre-plain-text] .selectable-text {
+  font-size: calc(14.2px * var(--wa-font-scale, 1)) !important;
+  line-height: 1.45 !important;
+}
+
+/* ==========================================================================
+ * 5. Compacto e sem fotos
+ *    A lista de conversas é virtualizada (altura fixa por linha), por isso o
+ *    modo compacto só aperta as mensagens.
+ * ========================================================================== */
+
+html[data-wa-skin="on"][data-wa-compact] #main [role="row"] > [data-id] {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 1px !important;
+}
+
+html[data-wa-skin="on"][data-wa-compact] #main [data-pre-plain-text] .selectable-text {
+  line-height: 1.3 !important;
+}
+
+/* Fotos podem vir como <img>, <image> dentro de SVG, <canvas> ou fundo CSS,
+ * principalmente quando há status não visto (anel em volta da foto). */
+html[data-wa-skin="on"][data-wa-nophotos] #pane-side [data-testid="cell-frame-container"] > div:first-child :is(img, image, canvas, video, svg, [style*="background-image"]),
+html[data-wa-skin="on"][data-wa-nophotos] #main > header :is(img, image, canvas, [style*="background-image"]),
+html[data-wa-skin="on"][data-wa-nophotos] [data-wa-col="nav"] :is(img, image, canvas) {
+  visibility: hidden !important;
+}
+
+/* Anel de status: some junto com a foto */
+html[data-wa-skin="on"][data-wa-nophotos] [data-testid="chatlist-status-ring"] {
+  box-shadow: none !important;
+  border-color: transparent !important;
+  background: none !important;
+}
+
+/* ==========================================================================
+ * 6. Layouts
+ * ========================================================================== */
+
+/* ---------- 6.1 Foco: trilho de avatares, conversa central, composer em pílula ---------- */
+
+/* Trilho: só a coluna de avatares (76px) fica visível; ao passar o mouse, expande. */
+html[data-wa-skin="on"][data-wa-layout="focus"] [data-wa-col="side"] {
+  flex: 0 0 92px !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  overflow: hidden !important;
+  transition: flex-basis 0.18s ease;
+}
+
+html[data-wa-skin="on"][data-wa-layout="focus"] [data-wa-col="side"]:hover {
+  flex-basis: 380px !important;
+}
+
+html[data-wa-skin="on"][data-wa-layout="focus"] [data-wa-col="side"]:not(:hover) > header,
+html[data-wa-skin="on"][data-wa-layout="focus"] [data-wa-col="side"]:not(:hover) #side > :not(#pane-side),
+html[data-wa-skin="on"][data-wa-layout="focus"] [data-wa-col="side"]:not(:hover) [data-testid="cell-frame-container"] > div:nth-child(2) {
+  display: none !important;
+}
+
+/* Conversa selecionada: anel na foto em vez de fundo na linha (fundo vem do token active-list-row) */
+html[data-wa-skin="on"][data-wa-layout="focus"] [data-wa-col="side"]:not(:hover) #pane-side {
+  --WDS-components-active-list-row: transparent;
+}
+
+html[data-wa-skin="on"][data-wa-layout="focus"] #pane-side [aria-selected="true"] [data-testid="cell-frame-container"] > div:first-child img {
+  box-shadow: 0 0 0 2px var(--wa-bg2), 0 0 0 4px var(--wa-accent) !important;
+}
+
+/* Conversa centralizada com brilho de destaque atrás */
+html[data-wa-skin="on"][data-wa-layout="focus"] [data-wa-col="main"] {
+  background:
+    radial-gradient(700px 360px at 50% -80px, rgba(var(--wa-accent-rgb), 0.18), transparent 70%),
+    var(--wa-bg) !important;
+}
+
+html[data-wa-skin="on"][data-wa-layout="focus"] [data-wa-col="main"] > #main {
+  max-width: 880px;
+  margin-inline: auto;
+  border-inline: 1px solid var(--wa-line-soft);
+}
+
+html[data-wa-skin="on"][data-wa-layout="focus"] #main > header {
+  background: transparent !important;
+}
+
+/* Enviadas em cor de destaque cheia (tokens sobrescritos só nessas linhas) */
+html[data-wa-skin="on"][data-wa-layout="focus"] #main [data-wa-dir="out"] {
+  --WDS-systems-bubble-surface-outgoing: var(--wa-accent);
+  --WDS-systems-bubble-surface-outgoing-RGB: var(--wa-accent-rgb);
+  --WDS-content-default: var(--wa-on);
+  --WDS-content-default-RGB: var(--wa-on-rgb);
+  --WDS-content-deemphasized: var(--wa-on);
+  --WDS-systems-bubble-content-deemphasized: var(--wa-on);
+  --WDS-content-external-link: var(--wa-on);
+}
+
+html[data-wa-skin="on"][data-wa-layout="focus"] #main [data-wa-dir="out"] [data-testid="msg-container"] a {
+  color: var(--wa-on) !important;
+}
+
+/* Composer flutuante em pílula */
+html[data-wa-skin="on"][data-wa-layout="focus"] #main > footer {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 16px 14px !important;
+  --WDS-systems-chat-surface-composer: transparent;
+}
+
+html[data-wa-skin="on"][data-wa-layout="focus"] #main > footer .copyable-area {
+  border-radius: 24px !important;
+  background: rgba(var(--wa-bg2-rgb), 0.9) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--wa-line) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+}
+
+/* ---------- 6.2 Linha do tempo: lista à direita, linha central ---------- */
+
+html[data-wa-skin="on"][data-wa-layout="timeline"] [data-wa-col="main"]   { order: 1 !important; }
+html[data-wa-skin="on"][data-wa-layout="timeline"] [data-wa-col="drawer"] { order: 2 !important; }
+html[data-wa-skin="on"][data-wa-layout="timeline"] [data-wa-col="side"]   { order: 3 !important; }
+html[data-wa-skin="on"][data-wa-layout="timeline"] [data-wa-col="nav"]    { order: 4 !important; }
+
+html[data-wa-skin="on"][data-wa-layout="timeline"] [data-wa-col="side"],
+html[data-wa-skin="on"][data-wa-layout="timeline"] [data-wa-col="nav"] {
+  border-right: 0 !important;
+  border-left: 1px solid var(--wa-line-soft) !important;
+}
+
+/* Nome do contato em tipografia editorial */
+html[data-wa-skin="on"][data-wa-layout="timeline"] [data-testid="conversation-info-header-chat-title"],
+html[data-wa-skin="on"][data-wa-layout="timeline"] [data-testid="conversation-info-header-chat-title"] * {
+  font-family: Georgia, Cambria, serif, var(--wa-emoji) !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+}
+
+/* Linha central: fundo do contêiner rolável (acompanha a rolagem) */
+html[data-wa-skin="on"][data-wa-layout="timeline"] #main [data-testid="conversation-panel-messages"] {
+  background-image: linear-gradient(var(--wa-line), var(--wa-line)) !important;
+  background-size: 2px 100% !important;
+  background-position: 50% 0 !important;
+  background-repeat: repeat-y !important;
+  background-attachment: local !important;
+}
+
+html[data-wa-skin="on"][data-wa-layout="timeline"] #main [role="row"] {
+  max-width: 900px;
+  margin-inline: auto;
+}
+
+/* Recebidas em cartão neutro, enviadas tingidas; filete colorido no lado de fora */
+html[data-wa-skin="on"][data-wa-layout="timeline"] #main [data-wa-dir="in"] {
+  --WDS-systems-bubble-surface-incoming: var(--wa-bg2);
+  --WDS-systems-bubble-surface-incoming-RGB: var(--wa-bg2-rgb);
+}
+
+html[data-wa-skin="on"][data-wa-layout="timeline"] #main [data-wa-dir] [data-icon^="tail-"] {
+  display: none !important;
+}
+
+html[data-wa-skin="on"][data-wa-layout="timeline"] #main [data-wa-dir="in"] [data-testid="msg-container"] {
+  box-shadow: -3px 0 0 var(--wa-k);
+  border-radius: 8px;
+}
+
+html[data-wa-skin="on"][data-wa-layout="timeline"] #main [data-wa-dir="out"] [data-testid="msg-container"] {
+  box-shadow: 3px 0 0 var(--wa-accent);
+  border-radius: 8px;
+}
+
+/* ---------- 6.3 + 6.4 Base comum IDE / Retrô: mensagens "achatadas" em linhas ---------- */
+
+html[data-wa-skin="on"]:is([data-wa-layout="ide"], [data-wa-layout="retro"]) #main {
+  --WDS-systems-bubble-surface-incoming: transparent;
+  --WDS-systems-bubble-surface-incoming-RGB: var(--wa-bg-rgb);
+  --WDS-systems-bubble-surface-outgoing: transparent;
+  --WDS-systems-bubble-surface-outgoing-RGB: var(--wa-bg-rgb);
+}
+
+html[data-wa-skin="on"]:is([data-wa-layout="ide"], [data-wa-layout="retro"]) #main [data-icon^="tail-"] {
+  display: none !important;
+}
+
+/* Todas as mensagens alinhadas à esquerda, como linhas de log */
+html[data-wa-skin="on"]:is([data-wa-layout="ide"], [data-wa-layout="retro"]) #main [data-testid="msg-container"] {
+  align-self: flex-start !important;
+  max-width: 92% !important;
+  border-left: 2px solid var(--wa-k);
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+html[data-wa-skin="on"]:is([data-wa-layout="ide"], [data-wa-layout="retro"]) #main [data-wa-dir="out"] [data-testid="msg-container"] {
+  border-left-color: var(--wa-f);
+}
+
+/* Cabeçalho "[hora, data] Nome:" que o próprio WhatsApp guarda em data-pre-plain-text */
+html[data-wa-skin="on"]:is([data-wa-layout="ide"], [data-wa-layout="retro"]) #main [data-pre-plain-text]::before {
+  content: attr(data-pre-plain-text);
+  display: block;
+  font: 600 11px/1.5 var(--wa-mono);
+  color: var(--wa-k);
+}
+
+html[data-wa-skin="on"]:is([data-wa-layout="ide"], [data-wa-layout="retro"]) #main [data-wa-dir="out"] [data-pre-plain-text]::before {
+  color: var(--wa-f);
+}
+
+/* ---------- 6.3 IDE: editor + terminal + barra de status ---------- */
+
+/* Espaço para a barra de status fixa */
+html[data-wa-skin="on"][data-wa-layout="ide"] [data-wa-shell] {
+  padding-bottom: 24px !important;
+  box-sizing: border-box !important;
+}
+
+html[data-wa-skin="on"][data-wa-layout="ide"] [data-wa-shell]::after {
+  content: "⎇ main   ● online   UTF-8   " var(--wa-palette-label, "");
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  padding: 0 12px;
+  font: 600 11.5px/24px var(--wa-mono);
+  white-space: pre;
+  background: var(--wa-accent);
+  color: var(--wa-on);
+  z-index: 9000;
+  pointer-events: none;
+}
+
+/* Conversa selecionada como arquivo aberto no explorer */
+html[data-wa-skin="on"][data-wa-layout="ide"] #pane-side [aria-selected="true"] {
+  outline: 1px solid rgba(var(--wa-accent-rgb), 0.55);
+  outline-offset: -1px;
+}
+
+/* Aba ativa: filete de destaque no topo do cabeçalho */
+html[data-wa-skin="on"][data-wa-layout="ide"] #main > header {
+  box-shadow: inset 0 2px 0 var(--wa-accent);
+}
+
+/* Números de linha na calha esquerda (CSS counters) */
+html[data-wa-skin="on"][data-wa-layout="ide"] #main [data-testid="conversation-panel-messages"] {
+  counter-reset: wa-ln;
+  background-image: linear-gradient(to right, var(--wa-bg2) 0 40px, var(--wa-line-soft) 40px 41px, transparent 41px) !important;
+  background-attachment: local !important;
+}
+
+html[data-wa-skin="on"][data-wa-layout="ide"] #main [role="row"] {
+  position: relative;
+  padding-left: 48px !important;
+}
+
+html[data-wa-skin="on"][data-wa-layout="ide"] #main [role="row"][data-wa-dir="in"],
+html[data-wa-skin="on"][data-wa-layout="ide"] #main [role="row"][data-wa-dir="out"] {
+  counter-increment: wa-ln;
+}
+
+html[data-wa-skin="on"][data-wa-layout="ide"] #main [role="row"][data-wa-dir="in"]::before,
+html[data-wa-skin="on"][data-wa-layout="ide"] #main [role="row"][data-wa-dir="out"]::before {
+  content: counter(wa-ln);
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 32px;
+  text-align: right;
+  font: 11px/1.4 var(--wa-mono);
+  color: var(--wa-muted);
+  pointer-events: none;
+}
+
+/* Texto: recebidas como "string", enviadas em cor principal */
+html[data-wa-skin="on"][data-wa-layout="ide"] #main [data-wa-dir="in"] [data-pre-plain-text] .selectable-text {
+  color: var(--wa-s) !important;
+}
+
+/* Terminal: prompt antes da caixa de texto */
+html[data-wa-skin="on"][data-wa-layout="ide"] #main > footer {
+  position: relative;
+  border-top: 1px solid var(--wa-line) !important;
+  --WDS-systems-chat-surface-composer: var(--wa-bg);
+}
+
+html[data-wa-skin="on"][data-wa-layout="ide"] #main > footer::before {
+  content: "➜ ~ $";
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 600 12px/1 var(--wa-mono);
+  color: var(--wa-s);
+  pointer-events: none;
+  z-index: 1;
+}
+
+html[data-wa-skin="on"][data-wa-layout="ide"] #main > footer .copyable-area {
+  padding-left: 58px !important;
+}
+
+/* ---------- 6.4 Janela retrô: bisel 3D, barra de título, transcrição estilo IRC ---------- */
+
+html[data-wa-skin="on"][data-wa-layout="retro"] {
+  --wa-face: var(--wa-bg3);
+  --wa-hi: color-mix(in srgb, var(--wa-fg) 45%, var(--wa-bg3));
+  --wa-lo: color-mix(in srgb, #000 60%, var(--wa-bg));
+}
+
+/* "Área de trabalho" quadriculada atrás da janela */
+html[data-wa-skin="on"][data-wa-layout="retro"] [data-testid="wa-web-main-screen"] {
+  background-color: var(--wa-bg2) !important;
+  background-image:
+    linear-gradient(45deg, rgba(var(--wa-fg-rgb), 0.04) 25%, transparent 25% 75%, rgba(var(--wa-fg-rgb), 0.04) 75%),
+    linear-gradient(45deg, rgba(var(--wa-fg-rgb), 0.04) 25%, transparent 25% 75%, rgba(var(--wa-fg-rgb), 0.04) 75%) !important;
+  background-size: 8px 8px !important;
+  background-position: 0 0, 4px 4px !important;
+}
+
+/* A janela */
+html[data-wa-skin="on"][data-wa-layout="retro"] [data-wa-shell] {
+  margin: 10px !important;
+  height: calc(100% - 20px) !important;
+  width: calc(100% - 20px) !important;
+  padding: 28px 4px 26px !important;
+  gap: 4px;
+  box-sizing: border-box !important;
+  background: var(--wa-face) !important;
+  box-shadow: inset 1px 1px 0 var(--wa-hi), inset -1px -1px 0 var(--wa-lo), 4px 4px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Barra de título */
+html[data-wa-skin="on"][data-wa-layout="retro"] [data-wa-shell]::before {
+  content: "Mensageiro  [" var(--wa-palette-label, "") "]";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  height: 22px;
+  padding: 0 8px;
+  font: 700 12px/22px Tahoma, Verdana, sans-serif;
+  background: linear-gradient(90deg, var(--wa-accent), color-mix(in srgb, var(--wa-accent) 40%, var(--wa-bg)));
+  color: var(--wa-on);
+  pointer-events: none;
+  z-index: 9000;
+}
+
+/* Barra de status */
+html[data-wa-skin="on"][data-wa-layout="retro"] [data-wa-shell]::after {
+  content: "Conectado   |   " var(--wa-palette-label, "");
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  height: 20px;
+  padding: 0 8px;
+  font: 11px/20px Tahoma, Verdana, sans-serif;
+  white-space: pre;
+  background: var(--wa-face);
+  color: var(--wa-muted);
+  box-shadow: inset 1px 1px 0 var(--wa-lo), inset -1px -1px 0 var(--wa-hi);
+  pointer-events: none;
+  z-index: 9000;
+}
+
+/* Painéis afundados */
+html[data-wa-skin="on"][data-wa-layout="retro"] [data-wa-col] {
+  border: 0 !important;
+  box-shadow: inset 1px 1px 0 var(--wa-lo), inset -1px -1px 0 var(--wa-hi) !important;
+}
+
+/* Tudo quadrado, como nos anos 90 */
+html[data-wa-skin="on"][data-wa-layout="retro"] [data-wa-shell] * {
+  border-radius: 0 !important;
+}
+
+/* Seleção da lista na cor de destaque cheia (o fundo vem do token active-list-row) */
+html[data-wa-skin="on"][data-wa-layout="retro"] #pane-side {
+  --WDS-components-active-list-row: var(--wa-accent);
+  --WDS-components-active-list-row-RGB: var(--wa-accent-rgb);
+}
+
+html[data-wa-skin="on"][data-wa-layout="retro"] #pane-side [aria-selected="true"] {
+  --WDS-content-default: var(--wa-on);
+  --WDS-content-deemphasized: var(--wa-on);
+  --WDS-content-action-emphasized: var(--wa-on);
+}
+
+/* Transcrição em fonte mono */
+html[data-wa-skin="on"][data-wa-layout="retro"] #main [data-pre-plain-text] .selectable-text {
+  font-family: var(--wa-mono), var(--wa-emoji) !important;
+}
+
+/* Caixa de texto afundada */
+html[data-wa-skin="on"][data-wa-layout="retro"] #main > footer .copyable-area {
+  background: var(--wa-bg) !important;
+  box-shadow: inset 1px 1px 0 var(--wa-lo), inset -1px -1px 0 var(--wa-hi) !important;
+}
+
+/* ==========================================================================
+ * 7. Efeito CRT (paletas Fósforo verde e Âmbar)
+ * ========================================================================== */
+
+html[data-wa-skin="on"][data-wa-crt] #app {
+  text-shadow: 0 0 6px rgba(var(--wa-fg-rgb), 0.4);
+}
+
+html[data-wa-skin="on"][data-wa-crt]::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.22) 2px 3px);
+}
+
+/* ==========================================================================
+ * 8. Privacidade (desfoque local; passar o mouse revela)
+ * ========================================================================== */
+
+html[data-wa-skin="on"][data-wa-priv-msg] #main [data-testid="msg-container"] :is([data-pre-plain-text], img, video) {
+  filter: blur(var(--wa-blur, 6px));
+  transition: filter 0.15s ease;
+}
+
+html[data-wa-skin="on"][data-wa-priv-msg] #main [role="row"]:hover [data-testid="msg-container"] :is([data-pre-plain-text], img, video) {
+  filter: none;
+}
+
+html[data-wa-skin="on"][data-wa-priv-list] #pane-side [data-testid="cell-frame-container"] > div:nth-child(2) {
+  filter: blur(var(--wa-blur, 6px));
+  transition: filter 0.15s ease;
+}
+
+html[data-wa-skin="on"][data-wa-priv-photos] #pane-side [data-testid="cell-frame-container"] > div:first-child :is(img, image, canvas, svg, [style*="background-image"]),
+html[data-wa-skin="on"][data-wa-priv-photos] #main > header :is(img, image, canvas, [style*="background-image"]) {
+  filter: blur(var(--wa-blur, 6px));
+  transition: filter 0.15s ease;
+}
+
+html[data-wa-skin="on"][data-wa-priv-list] #pane-side [role="row"]:hover [data-testid="cell-frame-container"] > div,
+html[data-wa-skin="on"][data-wa-priv-photos] #pane-side [role="row"]:hover :is(img, image, canvas, svg, [style*="background-image"]),
+html[data-wa-skin="on"][data-wa-priv-photos] #main > header:hover :is(img, image, canvas, [style*="background-image"]) {
+  filter: none;
+}
+
+html[data-wa-skin="on"][data-wa-priv-away][data-wa-away] #app {
+  filter: blur(calc(var(--wa-blur, 6px) * 1.6)) !important;
+  transition: filter 0.12s ease;
+}
+
+/* ==========================================================================
+ * 9. Diagnóstico visual (Configurações > Modo debug)
+ * ========================================================================== */
+
+html[data-wa-skin="on"][data-wa-debug] [data-wa-shell] {
+  outline: 2px dashed var(--wa-y) !important;
+  outline-offset: -2px;
+}
+
+html[data-wa-skin="on"][data-wa-debug] [data-wa-col] {
+  outline: 1px dashed var(--wa-f) !important;
+  outline-offset: -1px;
+}
+
+html[data-wa-skin="on"][data-wa-debug] #main [data-wa-dir="in"]  { box-shadow: inset 3px 0 0 var(--wa-k); }
+html[data-wa-skin="on"][data-wa-debug] #main [data-wa-dir="out"] { box-shadow: inset -3px 0 0 var(--wa-f); }
