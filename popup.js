@@ -19,9 +19,29 @@
     privBtns: [...document.querySelectorAll("[data-priv]")],
     openOptionsTop: document.getElementById("openOptionsTop"),
     openOptionsFooter: document.getElementById("openOptionsFooter"),
+    openWa: document.getElementById("openWa"),
   };
 
   let state = null;
+  let waOpen = true;
+
+  /** Há alguma aba do WhatsApp Web aberta? (host_permissions já permite o filtro por URL) */
+  async function checkWaTab() {
+    try {
+      const tabs = await chrome.tabs.query({ url: "https://web.whatsapp.com/*" });
+      waOpen = tabs.length > 0;
+    } catch {
+      waOpen = true; // na dúvida, não exibe aviso
+    }
+    els.openWa.hidden = waOpen;
+    if (state) renderStatus(state);
+  }
+
+  function renderStatus(s) {
+    if (!s.enabled) els.statusText.textContent = "Pausado (Alt+Shift+S para ligar)";
+    else if (!waOpen) els.statusText.textContent = "Ativo, mas o WhatsApp Web não está aberto";
+    else els.statusText.textContent = "Ativo no WhatsApp Web";
+  }
 
   function makeThumb(layoutId) {
     const box = document.createElement("div");
@@ -65,7 +85,7 @@
     applyPopupTheme(s);
 
     els.enabled.checked = s.enabled;
-    els.statusText.textContent = s.enabled ? "Ativo no WhatsApp Web" : "Pausado";
+    renderStatus(s);
     els.controls.classList.toggle("is-disabled", !s.enabled);
 
     // Layouts
@@ -164,5 +184,11 @@
     }
   });
 
+  els.openWa.addEventListener("click", () => {
+    chrome.tabs.create({ url: "https://web.whatsapp.com/" });
+    window.close();
+  });
+
   W.load().then(render);
+  checkWaTab();
 })();

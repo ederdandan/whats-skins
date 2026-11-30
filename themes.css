@@ -193,14 +193,15 @@ html[data-wa-skin="on"][data-wa-compact] #main [data-pre-plain-text] .selectable
 
 /* Fotos podem vir como <img>, <image> dentro de SVG, <canvas> ou fundo CSS,
  * principalmente quando há status não visto (anel em volta da foto). */
-html[data-wa-skin="on"][data-wa-nophotos] #pane-side [data-testid="cell-frame-container"] > div:first-child :is(img, image, canvas, video, svg, [style*="background-image"]),
+/* No layout Foco as fotos SÃO a navegação (trilho), então "Sem fotos" não vale para a lista. */
+html[data-wa-skin="on"][data-wa-nophotos]:not([data-wa-layout="focus"]) #pane-side [data-testid="cell-frame-container"] > div:first-child :is(img, image, canvas, video, svg, [style*="background-image"]),
 html[data-wa-skin="on"][data-wa-nophotos] #main > header :is(img, image, canvas, [style*="background-image"]),
 html[data-wa-skin="on"][data-wa-nophotos] [data-wa-col="nav"] :is(img, image, canvas) {
   visibility: hidden !important;
 }
 
 /* Anel de status: some junto com a foto */
-html[data-wa-skin="on"][data-wa-nophotos] [data-testid="chatlist-status-ring"] {
+html[data-wa-skin="on"][data-wa-nophotos]:not([data-wa-layout="focus"]) [data-testid="chatlist-status-ring"] {
   box-shadow: none !important;
   border-color: transparent !important;
   background: none !important;

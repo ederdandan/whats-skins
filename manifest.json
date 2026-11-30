@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "WA Skins",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Layouts e paletas visuais para o WhatsApp Web. Apenas CSS e atributos de tema: não lê, não envia e não intercepta nada.",
   "permissions": ["storage"],
   "host_permissions": ["https://web.whatsapp.com/*"],
@@ -16,6 +16,19 @@
     "default_icon": {
       "16": "icons/icon16.png",
       "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-skin": {
+      "suggested_key": { "default": "Alt+Shift+S" },
+      "description": "Ativar ou desativar as skins"
+    },
+    "toggle-privacy": {
+      "suggested_key": { "default": "Alt+Shift+P" },
+      "description": "Ligar ou desligar o modo privacidade (mensagens, lista e fotos)"
     }
   },
   "options_ui": {

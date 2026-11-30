@@ -328,3 +328,26 @@ body {
 .footer-btn:hover {
   border-color: var(--wa-accent);
 }
+
+.footer {
+  display: grid;
+  gap: 6px;
+}
+
+.footer-btn-accent {
+  background: var(--wa-accent);
+  color: var(--wa-on);
+  border-color: var(--wa-accent);
+}
+
+/* Foco visível para quem navega pelo teclado */
+button:focus-visible,
+select:focus-visible,
+.switch input:focus-visible + .slider {
+  outline: 2px solid var(--wa-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}

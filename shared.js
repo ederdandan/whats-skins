@@ -163,6 +163,21 @@
   const mix = (a, b, t) => { const A = toRgb(a), B = toRgb(b); return toHex(A.map((c, i) => c * t + B[i] * (1 - t))); };
   const rgbStr = (hex) => toRgb(hex).join(", ");
 
+  const lum = (hex) => toRgb(hex).map((c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; })
+    .reduce((a, c, i) => a + c * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+
+  /**
+   * Garante contraste mínimo (WCAG AA = 4.5:1) puxando `color` em direção a `toward`.
+   * Usado no texto secundário (prévias, horários): várias paletas clássicas de editor
+   * têm "comment color" com ~2.5–3.5:1, bonito no código mas difícil de ler em UI.
+   */
+  function readable(color, bg, toward, min = 4.5) {
+    let c = color;
+    for (let t = 0.1; contrast(c, bg) < min && t <= 1; t += 0.1) c = mix(toward, color, t);
+    return c;
+  }
+
   /**
    * Tokens do design system atual do WhatsApp Web (--WDS-*).
    * O WhatsApp define esses tokens no <html> através de uma classe gerada
@@ -177,6 +192,8 @@
     const on = accentOverride ? onColor(accent) : p.on;
     const line = mix(p.fg, p.bg, 0.12);
     const out = mix(accent, p.bg2, 0.26);
+    const fg = readable(p.fg, p.bg2, p.light ? "#000000" : "#ffffff");
+    const muted = readable(p.muted, p.bg2, fg);
     const c = {
       "accent": accent,
       "accent-emphasized": mix(accent, p.fg, 0.8),
@@ -189,11 +206,11 @@
       "components-active-list-row": mix(accent, p.bg2, 0.2),
       "components-filter-surface-selected": mix(accent, p.bg2, 0.28),
       "components-surface-nav-bar": mix(p.bg2, p.bg, 0.7),
-      "content-default": p.fg,
-      "content-action-default": p.fg,
+      "content-default": fg,
+      "content-action-default": fg,
       "content-action-emphasized": accent,
-      "content-deemphasized": p.muted,
-      "content-read-only": p.muted,
+      "content-deemphasized": muted,
+      "content-read-only": muted,
       "content-disabled": mix(p.muted, p.bg, 0.6),
       "content-external-link": p.f,
       "content-inverse": p.bg,
@@ -217,14 +234,14 @@
       "systems-bubble-surface-system": p.bg2,
       "systems-bubble-surface-e2e": mix(p.y, p.bg2, 0.14),
       "systems-bubble-surface-business": mix(p.s, p.bg2, 0.14),
-      "systems-bubble-content-deemphasized": p.muted,
-      "systems-bubble-content-e2e": p.muted,
-      "systems-bubble-content-business": p.muted,
+      "systems-bubble-content-deemphasized": muted,
+      "systems-bubble-content-e2e": muted,
+      "systems-bubble-content-business": muted,
       "systems-chat-background-wallpaper": p.bg,
       "systems-chat-foreground-wallpaper": mix(p.fg, p.bg, 0.06),
       "systems-chat-surface-composer": p.bg3,
       "systems-chat-surface-tray": p.bg2,
-      "systems-status-seen": p.muted,
+      "systems-status-seen": muted,
     };
     const vars = {};
     for (const [k, v] of Object.entries(c)) {
