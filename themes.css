@@ -102,6 +102,12 @@ html[data-wa-skin="on"] #main > header {
   border-bottom: 1px solid var(--wa-line-soft) !important;
 }
 
+/* Gavetas sobrepostas vazias (drawer-left/middle) ficam na posição original da lista
+ * e deixam uma borda solta quando o layout move a lista. Sem conteúdo, sem borda. */
+html[data-wa-skin="on"]:not([data-wa-layout="classic"]) :is([data-testid="drawer-left"], [data-testid="drawer-middle"]):not(:has(span, svg, img, input, button)) {
+  border: 0 !important;
+}
+
 /* Contador de não lidas */
 html[data-wa-skin="on"] [data-testid="icon-unread-count"] {
   background-color: var(--wa-accent) !important;

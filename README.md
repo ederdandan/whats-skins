@@ -27,6 +27,12 @@ Tudo acontece na camada visual. A extensão **não lê, não envia e não interc
 - Exportar, importar e restaurar configurações (JSON).
 - Contraste automático: o texto secundário é ajustado para no mínimo 4.5:1 (WCAG AA).
 
+![Layout IDE com a paleta Dracula](store/screenshot-1-ide-dracula.png)
+
+| Foco + Catppuccin | Linha do tempo + Nord | Janela retrô + Monokai |
+|---|---|---|
+| ![Foco](store/screenshot-2-foco-catppuccin.png) | ![Linha do tempo](store/screenshot-3-linha-do-tempo-nord.png) | ![Retrô](store/screenshot-4-retro-monokai.png) |
+
 ## Instalação (modo desenvolvedor)
 
 1. Baixe ou clone este repositório:
@@ -95,6 +101,13 @@ Se uma atualização do WhatsApp quebrar algo, ative **Configurações › Diagn
 - O logotipo "WhatsApp" no topo da lista mantém a cor original.
 - O WhatsApp Web muda a estrutura com frequência; seletores podem precisar de ajuste após atualizações.
 
+## Publicação na Chrome Web Store
+
+1. Gere o pacote: `pwsh ./build.ps1` cria `dist/wa-skins-<versão>.zip` só com os arquivos da extensão.
+2. Textos da ficha, justificativas de permissão e checklist: [store/listing.md](store/listing.md).
+3. Imagens prontas em `store/`: 5 capturas 1280×800 (feitas com o modo privacidade ligado) e o bloco promocional 440×280.
+4. Política de privacidade: [docs/privacy.md](docs/privacy.md), publicada via GitHub Pages em `https://ederdandan.github.io/whats-skins/privacy`.
+
 ## Privacidade e segurança
 
 - Permissões mínimas: `storage` e acesso apenas a `https://web.whatsapp.com/*`.
@@ -102,3 +115,7 @@ Se uma atualização do WhatsApp quebrar algo, ative **Configurações › Diagn
 - O único conteúdo lido da página é o atributo `data-pre-plain-text` (horário e remetente), exibido pelo próprio CSS nos layouts IDE e Retrô. Ele nunca é armazenado nem enviado.
 
 Análise de UX e próximos passos: [docs/UX-ANALISE.md](docs/UX-ANALISE.md).
+
+---
+
+Projeto independente, sem afiliação, patrocínio ou endosso do WhatsApp LLC ou da Meta Platforms, Inc. "WhatsApp" é marca registrada de seus respectivos donos.
